@@ -190,6 +190,18 @@ public class GenericCrafter extends Block{
         public float warmup;
         public @Nullable float[] outputAccumulator = outputItems != null && outputItems.length > 0 ? new float[outputItems.length] : null;
 
+        //term project (planner showcase): void rule - take every item, destroy the ones that cannot be used
+        @Override
+        public boolean acceptItem(Building source, Item item){
+            return mindustry.planner.FactoryPlanner.voidRule || super.acceptItem(source, item);
+        }
+
+        @Override
+        public void handleItem(Building source, Item item){
+            if(mindustry.planner.FactoryPlanner.voidRule && !super.acceptItem(source, item)) return;
+            super.handleItem(source, item);
+        }
+
         @Override
         public void draw(){
             drawer.draw(this);
