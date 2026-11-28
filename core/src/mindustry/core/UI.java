@@ -239,6 +239,8 @@ public class UI implements ApplicationListener, Loadable{
         Core.scene.add(menuGroup);
         Core.scene.add(hudGroup);
 
+        mindustry.planner.FactoryPlanner.init(); //term project: adds the menu button and HUD panel
+
         hudfrag.build(hudGroup);
         menufrag.build(menuGroup);
         chatfrag.build(hudGroup);

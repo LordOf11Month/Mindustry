@@ -83,7 +83,9 @@ public abstract class ClientLauncher extends ApplicationCore implements Platform
 
         Time.setDeltaProvider(() -> {
             float result = Core.graphics.getDeltaTime() * 60f;
-            return (Float.isNaN(result) || Float.isInfinite(result)) ? 1f : Mathf.clamp(result, 0.0001f, maxDeltaClient);
+            //term project (planner showcase): game speed multiplier while a plan is replayed
+            float scale = mindustry.planner.FactoryPlanner.timeScale;
+            return (Float.isNaN(result) || Float.isInfinite(result)) ? 1f : Mathf.clamp(result, 0.0001f, maxDeltaClient) * scale;
         });
 
         UI.loadColors();
